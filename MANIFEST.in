@@ -1,0 +1,2 @@
+include src/cool-s.c man/cool-s.6 VERSION Makefile CHANGELOG.md
+recursive-include tests *.py *.c

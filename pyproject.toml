@@ -1,15 +1,17 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cool-s"
-version = "1.0.7"
-description = "Draw the legendary Cool S in your terminal"
+dynamic = ["version"]
+description = "Draw the legendary Cool S in your terminal: 15 effects, 14 themes, one atomic bomb"
 readme = "README.md"
 license = "GPL-3.0-or-later"
-requires-python = ">=3.8"
-keywords = ["terminal", "toy", "cool-s", "graffiti", "ascii", "animation", "cli", "fun"]
+license-files = ["LICENSE"]
+authors = [{ name = "Jeremy Bell" }]
+requires-python = ">=3.9"
+keywords = ["terminal", "toy", "cool-s", "graffiti", "ascii", "braille", "animation", "screensaver", "cli", "fun", "sl"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -23,15 +25,25 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/fourzerosix/cool-s"
+Homepage = "https://fourzerosix.github.io/cool-s/"
+Source = "https://github.com/fourzerosix/cool-s"
 "Bug Tracker" = "https://github.com/fourzerosix/cool-s/issues"
+Changelog = "https://github.com/fourzerosix/cool-s/blob/main/CHANGELOG.md"
+Docker = "https://hub.docker.com/r/fourzerosix/cool-s"
 Wikipedia = "https://en.wikipedia.org/wiki/Cool_S"
+
+[project.optional-dependencies]
+dev = ["pytest", "pyte", "build", "twine"]
 
 [project.scripts]
 cool-s = "cool_s:main"
 
-[tool.setuptools.packages.find]
-include = ["cool_s*"]
+[tool.setuptools]
+packages = ["cool_s"]
+include-package-data = false
 
-[tool.setuptools.package-data]
-cool_s = ["*.c"]
+[tool.setuptools.dynamic]
+version = { attr = "cool_s.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

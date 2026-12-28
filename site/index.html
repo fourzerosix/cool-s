@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cool-s - the S everybody drew, in your terminal</title>
+  <meta name="description" content="Draw the legendary Cool S in your terminal, then set it on fire. Try the real program in your browser, or draw your own S and get it graded.">
+  <meta property="og:title" content="cool-s">
+  <meta property="og:description" content="The most universally drawn doodle in human history. Now in your terminal.">
+  <meta property="og:image" content="https://fourzerosix.github.io/cool-s/assets/images/social-card.png">
+  <meta property="og:url" content="https://fourzerosix.github.io/cool-s/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top">
+  <a href="#draw">Draw one</a><a href="#lore">Lore</a><a href="#install">Install</a>
+  <a href="docs.html">Docs</a><a href="https://github.com/fourzerosix/cool-s">GitHub</a>
+</nav>
+
+<main>
+<header class="hero">
+  <!-- lettering in the S's own geometry: verticals, 45 degree diagonals, nothing else -->
+  <h1><svg class="mark" viewBox="-.5 -.5 31 11" role="img" aria-label="cool-s">
+    <path pathLength="1" d="M4 3.4V2L2 0 0 2v6l2 2 2-2V6.6M2 2.6v4.8"/>
+    <path pathLength="1" d="M8 0 6 2v6l2 2 2-2V2zM8 2.6v4.8"/>
+    <path pathLength="1" d="M14 0l-2 2v6l2 2 2-2V2zM14 2.6v4.8"/>
+    <path pathLength="1" d="M18 2l2-2v7.4l.6.6L22 6.6V8l-2 2-2-2z"/>
+    <path pathLength="1" d="M23.4 5h1.6"/>
+    <path pathLength="1" d="M28 8V6l-2-2V2l2-2 2 2v2l-1 1M28 2v2l2 2v2l-2 2-2-2V6l1-1"/>
+  </svg></h1>
+  <p>The S everybody drew in the back of math class, now in your terminal. This is the real program, running right here. Go ahead, touch it.</p>
+</header>
+
+<section class="crt" id="demo" aria-label="Live demo">
+  <div class="screen"><canvas id="term" tabindex="0" role="img" aria-label="cool-s running. Click to throw sparks. Space for the next effect, T for the next theme."></canvas>
+    <p id="term-note" hidden></p></div>
+  <div class="panel">
+    <span class="badge">COOL-S 2000</span>
+    <button type="button" id="b-draw">Draw it</button>
+    <button type="button" id="b-next">Next effect</button>
+    <button type="button" id="b-style">Line style</button>
+    <button type="button" id="b-show" aria-pressed="false">Shuffle</button>
+    <button type="button" id="b-boom" class="boom">Detonate</button>
+    <button type="button" id="b-power" class="power" aria-pressed="true" aria-label="Power"></button>
+  </div>
+</section>
+
+<section class="pick" aria-label="Choose an effect and theme">
+  <div class="cmd"><code id="cmd">cool-s</code><button type="button" data-copy="#cmd">Copy</button></div>
+  <p id="fx-desc">Pick an effect.</p>
+  <div class="chips" id="fx" role="group" aria-label="Effects"></div>
+  <div class="chips swatches" id="themes" role="group" aria-label="Themes"></div>
+</section>
+
+<section id="draw">
+  <h2>Now you do it</h2>
+  <p>Fourteen lines, dot to dot, in any order. Drag from one dot to the next. The pointy corners can be one stroke if you're feeling confident.</p>
+  <div class="desk">
+    <div class="sheet"><svg id="pad" viewBox="-1.6 -1.2 7.2 12.4" role="img" aria-label="A dot grid to draw a Cool S on">
+      <g id="ghost"></g><g id="ink"></g><g id="pts"></g><g id="grade"></g></svg></div>
+    <div class="recipe">
+      <ol id="steps"></ol>
+      <div class="keys">
+        <button type="button" id="d-help">Draw the next line for me</button>
+        <button type="button" id="d-clear">Erase</button>
+        <button type="button" id="d-save" hidden>Save as PNG</button>
+      </div>
+      <p id="d-say" aria-live="polite">The clock starts when your pen touches the paper.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lore" class="lore">
+  <div>
+    <h2>Nobody knows where it came from</h2>
+    <p>It's older than the brand you're thinking of, and it isn't theirs. It was all over New York walls when Jon Naar photographed them in 1973. Basquiat painted it, and labeled it "classic S of graff". Lookalikes have turned up from as early as 1890.</p>
+    <p>Mostly it spread the way jump-rope rhymes do: a kid saw it, learned it, and showed the next kid. No adult invented it. The <a href="docs.html#the-lore-a-90s-kid-deep-dive">full deep dive</a> has the monks, the coffee van guy and the Moebius strip.</p>
+  </div>
+  <figure>
+    <button type="button" id="turn" aria-label="Turn the S 180 degrees">
+      <svg viewBox="-.6 -.6 5.2 11.2" aria-hidden="true"><path d="M2 8V6L0 4V2l2-2 2 2v2L3 5M2 2v2l2 2v2l-2 2-2-2V6l1-1"/></svg></button>
+    <figcaption id="turn-say">Click to turn it upside down.</figcaption>
+  </figure>
+</section>
+
+<section id="install">
+  <h2>Take it home</h2>
+  <div class="ways">
+    <div><h3>pip</h3><p>Linux and macOS. The binary is included, no compiler needed.</p>
+      <div class="cmd"><code id="i1">pipx install cool-s</code><button type="button" data-copy="#i1">Copy</button></div></div>
+    <div><h3>Docker</h3><p>Flags go straight on the end.</p>
+      <div class="cmd"><code id="i2">docker run --rm -it fourzerosix/cool-s</code><button type="button" data-copy="#i2">Copy</button></div></div>
+    <div><h3>Source</h3><p>One C file. No dependencies.</p>
+      <div class="cmd"><code id="i3">git clone https://github.com/fourzerosix/cool-s &amp;&amp; cd cool-s &amp;&amp; make &amp;&amp; sudo make install</code><button type="button" data-copy="#i3">Copy</button></div></div>
+  </div>
+  <p>Want one every time you open a shell? Put <code>cool-s -f -s 1</code> in your <code>.bashrc</code>.</p>
+  <p class="badges"><!--badges-->
+    <a href="https://github.com/fourzerosix/cool-s/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/fourzerosix/cool-s/actions/workflows/ci.yml/badge.svg"></a>
+    <a href="https://pypi.org/project/cool-s/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/cool-s"></a>
+    <a href="https://hub.docker.com/r/fourzerosix/cool-s"><img alt="Docker version" src="https://img.shields.io/docker/v/fourzerosix/cool-s?sort=semver&amp;label=docker"></a>
+    <a href="https://github.com/fourzerosix/cool-s/blob/main/LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
+  <!--/badges--></p>
+</section>
+</main>
+
+<footer>
+  <p>Version @VERSION@, GPL-3.0. <a href="changelog.html">Changelog</a>. From the same desk: <a href="https://github.com/fourzerosix/DanEQ">DanEQ</a>, <a href="https://github.com/fourzerosix/SAMPire">SAMPire</a>, <a href="https://github.com/fourzerosix/SHEAradio">SHEAradio</a>.</p>
+  <p class="rip">R.I.P. Daniel John Epeneter - Love you cuzzo!</p>
+</footer>
+<script src="term.js"></script>
+<script src="draw.js"></script>
+</body>
+</html>

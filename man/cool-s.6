@@ -1,97 +1,242 @@
-.TH COOL-S 6 "2025" "cool-s 1.0.0" "Games"
+.TH COOL-S 6 "December 2026" "cool-s 2.0.0" "Games"
 .SH NAME
 cool-s \- draw the legendary Cool S in your terminal
 .SH SYNOPSIS
 .B cool-s
-[\fB-f\fR]
-[\fB-d\fR \fIUSECS\fR]
-[\fB-s\fR \fISCALE\fR]
-[\fB-r\fR]
-[\fB--no-sparks\fR]
-[\fB--plain\fR]
-[\fB-h\fR]
+.RI [ OPTIONS ]
 .SH DESCRIPTION
 .B cool-s
 animates the step-by-step construction of the \fICool S\fR (also known as
-the Universal S, Super S, Pointy S, or Graffiti S) — the ubiquitous
-graffiti symbol that every school-aged child in the late 20th century
-doodled on notebooks and desks.
-
-The symbol consists of 14 line segments drawn in seven stages,
-each rendered in a distinct color as the shape is assembled before your eyes.
-Spark particles fly from the tip of each segment as it is drawn.
-After construction, the shape flashes to a final solid white.
-
+the Universal S, Super S, Pointy S, or Graffiti S), the symbol that every
+school-aged child in the late 20th century doodled on notebooks and desks.
+Then it plays an effect until a key is pressed.
+.PP
+When standard output is not a terminal, a finished S is printed as plain ASCII.
+.PP
 The program is inspired by
-.BR sl (1)
-(steam locomotive) and shares the same philosophy: a tiny piece of
-terminal whimsy that makes you smile.
+.BR sl (6)
+and shares the same philosophy: a tiny piece of terminal whimsy that makes
+you smile.
 .SH OPTIONS
+.SS What to watch
 .TP
-.B -f
-Fast mode. Skip animation and render the final Cool S instantly.
+\fB\-x\fR, \fB\-\-fx\fR \fINAME\fR[,\fINAME\fR...]\fR
+Play these effects, in order, after the S is drawn. See \fBEFFECTS\fR. The start of a name is enough; \fBrandom\fR picks one.
 .TP
-.BI -d " USECS"
-Set the per-pixel draw delay in microseconds. Lower values are faster;
-0 is equivalent to
-.BR -f .
-Default: 25000 (25 ms).
+\fB\-r\fR, \fB\-\-rainbow\fR
+Rainbow finale. Same as \fB\-\-fx rainbow\fR.
 .TP
-.BI -s " SCALE"
-Set the scale factor, 1–8. The height of the Cool S in terminal rows is
-approximately \fI5 × SCALE\fR. Default: 4.
+\fB\-o\fR, \fB\-\-oppenheimer\fR
+Detonate the S at the end. Same as \fB\-\-fx oppenheimer\fR.
 .TP
-.B -r
-Rainbow finale mode. After construction, the symbol cycles through all
-stage colors before settling on white.
+\fB\-\-sl\fR
+Go straight to the train. An homage to \fBsl\fR(6).
 .TP
-.B --no-sparks
-Disable the spark particle effect.
+\fB\-p\fR, \fB\-\-play\fR
+Playground: effects, themes and styles can be changed while it runs. See \fBKEYS\fR.
 .TP
-.B --plain
-Disable all ANSI color and bold formatting. Useful for redirecting output
-or for terminals that do not support color.
+\fB\-\-show\fR, \fB\-\-screensaver\fR
+Every effect, shuffled, until a key is pressed.
 .TP
-.BR -h ", " --help
-Print a short usage summary and exit.
+\fB\-\-learn\fR
+Learn to draw it, one step at a time.
+.SS How it looks
+.TP
+\fB\-t\fR, \fB\-\-theme\fR \fINAME\fR
+Color theme. See \fBTHEMES\fR.
+.TP
+\fB\-\-style\fR \fINAME\fR
+\fBneon\fR (braille lines with a glow), \fBmarker\fR (fat half-block strokes) or \fBclassic\fR (ASCII). Chosen to suit the terminal by default.
+.TP
+\fB\-s\fR, \fB\-\-scale\fR \fIN\fR
+Rows per unit, 1 to 15. The S is 10 units tall. Reduced if it does not fit. By default it fills the terminal; with \fB\-f\fR the default is 3, or 2 when the output is not a terminal.
+.TP
+\fB\-\-tag\fR \fITEXT\fR
+Your own words under the S (ASCII, up to 63 characters).
+.TP
+\fB\-\-solid\fR
+Paint a black background instead of leaving the terminal's own.
+.TP
+\fB\-\-no\-sparks\fR
+No spark particles.
+.TP
+\fB\-\-plain\fR
+ASCII only, no color.
+.TP
+\fB\-\-ascii\fR
+No Unicode. Color is still used.
+.TP
+\fB\-\-color\fR \fIMODE\fR
+\fBauto\fR, \fBnever\fR, \fB16\fR, \fB256\fR or \fBtruecolor\fR.
+.SS Timing
+.TP
+\fB\-f\fR, \fB\-\-fast\fR
+Skip the drawing. Alone, print the finished S at the cursor and exit without clearing anything. With an effect, go straight to the effect.
+.TP
+\fB\-d\fR, \fB\-\-delay\fR \fIUSECS\fR
+Pen speed in microseconds per step. Lower is faster. Default: 40000.
+.TP
+\fB\-\-speed\fR \fIX\fR
+Speed of everything, 0.2 to 4. Default: 1.
+.TP
+\fB\-\-fps\fR \fIN\fR
+Frames per second, 5 to 120. Default: 30.
+.TP
+\fB\-\-duration\fR \fISECS\fR
+Exit after this many seconds.
+.TP
+\fB\-\-seed\fR \fIN\fR
+Repeat the same random choices every time.
+.SS Other
+.TP
+\fB\-l\fR, \fB\-\-list\fR
+List effects, themes and styles.
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print the version.
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print a summary of the options.
+.SH EFFECTS
+.TP 14
+.B flow
+light runs around the ribbon forever
+.TP 14
+.B rainbow
+S's inside S's, every color (this is -r)
+.TP 14
+.B fire
+DOOM fire, S-shaped firewood
+.TP 14
+.B matrix
+the rain remembers the shape
+.TP 14
+.B spin
+extruded, over an endless grid
+.TP 14
+.B train
+the S train, an sl homage
+.TP 14
+.B melt
+left on the dashboard in July
+.TP 14
+.B vhs
+recorded over, 10 seconds to Y2K
+.TP 14
+.B graffiti
+wet paint on brick
+.TP 14
+.B fractal
+an S made of S's, falling in forever
+.TP 14
+.B bounce
+will it hit the corner?
+.TP 14
+.B warp
+second star to the right
+.TP 14
+.B notebook
+you did not take any notes
+.TP 14
+.B shatter
+FINISH IT! 14 hit combo
+.TP 14
+.B oppenheimer
+now I am become death (this is -o)
+.PP
+.BR train ", " shatter " and " oppenheimer
+end by themselves. The others run until a key is pressed.
+.SH THEMES
+classic, neon, vapor, hotrod, matrix, ice, handheld, bloodmoon, bubblegum,
+goldchain, slime, santeria, ballpoint, mono
+.SH KEYS
+Any key exits, except
+.BR p ,
+which opens the playground. In the playground:
+.TP 14
+.BR space ", " right
+Next effect
+.TP
+.B left
+Previous effect
+.TP
+.BR t ", " T
+Next, previous theme
+.TP
+.B s
+Line style
+.TP
+.B r
+Surprise me
+.TP
+.B d
+Draw it again
+.TP
+.B b
+Blow it up
+.TP
+.B f
+Freeze
+.TP
+.BR + ", " \-
+Faster, slower
+.TP
+.B ?
+Show the keys
+.TP
+.BR q ", " Esc
+Quit
+.PP
+Click and drag to make sparks.
 .SH EXAMPLES
-Animate at default scale:
-.IP
+.TP
 .B cool-s
-.PP
-Render a large Cool S instantly:
-.IP
-.B cool-s -f -s 6
-.PP
-Slow cinematic draw with rainbow finale:
-.IP
-.B cool-s -d 60000 -r
-.PP
-Small, colorless:
-.IP
-.B cool-s -s 2 --plain
-.SH "EXIT STATUS"
+Buy the ticket, take the ride.
 .TP
-0
-Normal exit (or user pressed a key to dismiss).
+.B cool-s \-f \-s 1
+A small one, printed and done. Made for shell startup files.
 .TP
-1
-Invalid command-line option.
+.B cool-s \-x fire \-t ice
+Cold fire.
+.TP
+.B cool-s \-d 60000 \-r
+Slow cinematic draw with a rainbow finale.
+.SH ENVIRONMENT
+.TP
+.BR TERM ", " COLORTERM
+Used to decide how many colors to use.
+.TP
+.B NO_COLOR
+If set and not empty, no color is used.
+.TP
+.BR LC_ALL ", " LC_CTYPE ", " LANG
+Braille and block characters are used when the locale is UTF-8.
+.SH EXIT STATUS
+.TP
+.B 0
+Normal exit.
+.TP
+.B 1
+Invalid option or value.
+.TP
+.B 128+n
+Terminated by signal n (Ctrl-C counts as a normal exit).
 .SH HISTORY
-The Cool S (also "Universal S") is a piece of childlore whose origin is
-unknown but dates at least to the early 1980s. It consists of exactly
-14 line segments — six short vertical bars in two groups of three,
-two diagonal connectors, a top inverted-V, a bottom V, and two closing
-horizontal connectors — forming a stylized, pointy S shape.
+The Cool S is a piece of childlore whose origin is unknown but dates at least
+to the early 1970s. It consists of exactly 14 line segments: six short vertical
+bars in two groups of three, two diagonal connectors, a top inverted V, a
+bottom V, and two short closing diagonals.
 .PP
 .B cool-s
-was written as a tribute to that tiny act of creativity every kid
-performed with a ballpoint pen. Now your terminal can do it too.
-.SH "SEE ALSO"
-.BR sl (1),
+was written as a tribute to that tiny act of creativity every kid performed
+with a ballpoint pen. Now your terminal can do it too.
+.SH SEE ALSO
+.BR sl (6),
 .BR fortune (6),
 .BR figlet (6)
+.PP
+https://fourzerosix.github.io/cool\-s/
 .SH BUGS
-Please report bugs at \fBhttps://github.com/YOUR_USERNAME/cool-s/issues\fR.
+Please report bugs at https://github.com/fourzerosix/cool\-s/issues
 .SH AUTHOR
-Written with nostalgia and terminal escape codes.
+Jeremy Bell. Written with nostalgia and terminal escape codes.
