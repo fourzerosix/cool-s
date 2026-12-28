@@ -56,11 +56,15 @@ jobs:
 
   pip:
     name: pip install (py${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.14"]
+        include:
+          # 3.9 is end-of-life, so setup-python does not provide it on the newest Ubuntu images.
+          # Pin it to ubuntu-22.04 to keep testing the oldest version pyproject.toml promises (>=3.9).
+          - { os: ubuntu-22.04, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.14" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
