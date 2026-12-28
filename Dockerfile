@@ -6,13 +6,13 @@
 #   docker run --rm -it cool-s -o -t ice            # flags go straight on the end
 #   docker run --rm cool-s -f --plain               # no TTY needed
 
-FROM alpine:3.22 AS build
+FROM alpine:3.25 AS build
 RUN apk add --no-cache gcc musl-dev make
 WORKDIR /src
 COPY . .
 RUN make LDFLAGS="-static -s" && ./cool-s --version
 
-FROM alpine:3.22
+FROM alpine:3.25
 LABEL org.opencontainers.image.title="cool-s" \
       org.opencontainers.image.description="Draw the legendary Cool S in your terminal" \
       org.opencontainers.image.source="https://github.com/fourzerosix/cool-s" \
