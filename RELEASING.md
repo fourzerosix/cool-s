@@ -34,6 +34,15 @@ gh release create v2.0.1 --generate-notes
 
 Images changed? Run `make media` before you commit.
 
+Want a rehearsal? This builds and tests every wheel and publishes nothing:
+
+```bash
+gh workflow run python-publish.yml
+```
+
+The Mac runners are Intel, so the Apple silicon half of the wheel is built and checked but not run there.
+Try it on a real one before a big release: `gh run download RUN_ID -n dist-macos`.
+
 ## If something fails
 
 | Symptom | Fix |
@@ -42,5 +51,6 @@ Images changed? Run `make media` before you commit.
 | PyPI: "File already exists" | PyPI never accepts the same version twice. Bump and release again |
 | "Tag does not match VERSION" | Run `make bump`, push, delete the release and tag, create them again |
 | Pages: "Tag vX is not allowed to deploy to github-pages" | Add the tag rule `v*`, see above |
+| "The job was not acquired by Runner of type hosted" | GitHub is out of that kind of runner. `gh run rerun RUN_ID --failed` picks up where it stopped. Do not delete the release or bump the version |
 | Docker Hub login fails | Re-create the token. The username is your Docker Hub login, not your email |
 | Need the logs | `gh run list --limit 5` then `gh run view RUN_ID --log-failed` |

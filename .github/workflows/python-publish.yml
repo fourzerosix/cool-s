@@ -40,7 +40,9 @@ jobs:
 
   macos:
     name: macOS wheel (Intel and Apple silicon)
-    runs-on: macos-latest
+    # Intel builds both halves. The arm64 pool (macos-latest) is often out of runners, which would
+    # leave a release half published: https://github.com/actions/runner-images/issues/15291
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -51,6 +53,11 @@ jobs:
         env:
           COOL_S_CC: "clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0"
           COOL_S_PLAT: macosx_11_0_universal2
+      - name: Check that both CPU types are inside, and that the arm64 half is signed (it will not start otherwise)
+        run: |
+          unzip -q dist/*.whl -d unpacked
+          lipo unpacked/cool_s/cool-s -verify_arch arm64 x86_64
+          codesign --verify --verbose --architecture arm64 unpacked/cool_s/cool-s
       - uses: actions/upload-artifact@v7
         with:
           name: dist-macos
@@ -62,7 +69,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-26-intel]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

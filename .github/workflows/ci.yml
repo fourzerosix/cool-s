@@ -27,7 +27,9 @@ jobs:
           - { os: ubuntu-latest, cc: clang }
           - { os: ubuntu-22.04, cc: gcc }
           - { os: ubuntu-24.04-arm, cc: gcc }
-          - { os: macos-latest, cc: clang }
+          # Intel on purpose: macos-latest is arm64, and GitHub often has none free, which fails the job
+          # before it starts (https://github.com/actions/runner-images/issues/15291).
+          - { os: macos-26-intel, cc: clang }
     env:
       CC: ${{ matrix.cc }}
     steps:

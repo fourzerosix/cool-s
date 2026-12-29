@@ -28,18 +28,25 @@ def binary(tmp_path_factory):
     return str(out)
 
 
+def tty_state(fd):
+    """Terminal settings, minus PENDIN: macOS sets that one itself until the next read."""
+    state = termios.tcgetattr(fd)
+    state[3] &= ~getattr(termios, "PENDIN", 0)
+    return state
+
+
 class Term:
     def __init__(self, argv, cols=80, rows=24, env=None):
         self.master, slave = pty.openpty()
         self.resize(cols, rows)
-        self.before = termios.tcgetattr(slave)
+        self.before = tty_state(slave)
         self.slave = slave
         base = {"PATH": os.environ["PATH"], "TERM": "xterm-256color", "COLORTERM": "truecolor", "LC_ALL": "en_US.UTF-8" if sys.platform == "darwin" else "C.UTF-8"}
         base.update({k: v for k, v in os.environ.items() if k.startswith(("ASAN", "UBSAN"))})
         base.update(env or {})
         self.proc = subprocess.Popen(argv, stdin=slave, stdout=slave, stderr=subprocess.PIPE, env=base,
                                      start_new_session=True)
-        self.out = b""
+        self.out = bytearray()
 
     def resize(self, cols, rows):
         fcntl.ioctl(self.master, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))

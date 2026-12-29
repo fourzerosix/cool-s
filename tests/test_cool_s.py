@@ -1,10 +1,10 @@
 import re
 import signal
 import subprocess
-import termios
 from pathlib import Path
 
 import pytest
+from conftest import tty_state
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -100,7 +100,7 @@ def check_restored(t):
     assert out.count("\033[?1049h") == out.count("\033[?1049l") >= 1
     assert out.rstrip().endswith("\033[?1049l")
     assert "\033[?25h" in out
-    assert termios.tcgetattr(t.slave) == t.before
+    assert tty_state(t.slave) == t.before
 
 
 def test_fast_mode_prints_and_leaves_it_there(term):
